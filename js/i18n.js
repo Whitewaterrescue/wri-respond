@@ -14,7 +14,7 @@
     en: {
       'lang.label': 'Language',
       // tabs + header
-      'tab.map': 'Map', 'tab.live': 'Video', 'tab.recon': 'Report', 'tab.sitstat': 'Status', 'tab.resources': 'Equipment',
+      'tab.map': 'Map', 'tab.live': 'Video', 'tab.recon': 'Add to COP', 'tab.sitstat': 'Status', 'tab.resources': 'Equipment',
       'hdr.help': 'Get help', 'hdr.checkout': 'Check out', 'fab.log': 'My log',
       // code screen
       'pin.msg': 'Enter the code the crew gave you.', 'pin.enter': 'Enter',
@@ -27,8 +27,8 @@
       // report
       'rc.where': '1 · Where is it?', 'rc.whereHint': 'Tap the map where it is.', 'rc.here': "📍 I'm there now",
       'rc.what': '2 · What is it?', 'rc.more': '3 · Tell us more', 'rc.desc': 'What did you see? Is anyone hurt?',
-      'rc.photos': 'Photos (you can skip this)', 'rc.crew': 'More details (crew name)', 'rc.send': 'Send report',
-      'rc.sending': 'Sending…', 'rc.sentTitle': 'Report sent', 'rc.sentMap': 'It is on the incident map.',
+      'rc.photos': 'Photos (you can skip this)', 'rc.crew': 'More details (crew name)', 'rc.send': 'Add to COP',
+      'rc.sending': 'Sending…', 'rc.sentTitle': 'Added to the COP', 'rc.sentMap': 'It is on the incident map.',
       'rc.another': 'Send another', 'rc.pickType': 'Pick what it is first.', 'rc.noPlace': 'Tap the map to show where it is, or tap "I\'m there now".',
       'cat.Observations': 'What I see', 'cat.Response Actions': 'Work', 'cat.Safety': 'Safety',
       'type.injury': 'Someone is hurt or sick', 'type.stop_work': 'Stop work', 'type.near_miss': 'Close call',
@@ -64,7 +64,7 @@
       'co.cancel': 'Cancel', 'co.ok': 'Check out', 'ty.title': 'Thank you', 'ty.reports': 'Reports sent',
       'help.title': 'How this app works', 'help.radio': 'Your radio is still the fastest way to get help.',
       'help.l1': '<b>&#127384; Get help</b>: the red button at the top. Call 911 or the Safety Officer, or report someone hurt.',
-      'help.l2': '<b>&#128205; Report</b>: tell us what you see. Oil, a danger, someone hurt.',
+      'help.l2': '<b>&#128205; Add to COP</b>: tell us what you see. Oil, a danger, someone hurt.',
       'help.l3': '<b>&#128202; Status</b>: where to go, who to ask, and today\'s safety rules.',
       'help.l4': '<b>&#128506; Map</b>: where things are. <b>&#128205; Key places</b> lists the incident, command post, staging and more.',
       'help.l5': '<b>&#128221; My log</b>: write down what you did. Tap <b>Check out</b> when you leave.',

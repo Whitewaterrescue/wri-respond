@@ -217,7 +217,7 @@
     apiPost('recon-submit', payload)
       .then(function (result) {
         btn.disabled = false;
-        btn.textContent = window.t ? t('rc.send') : 'Send report';
+        btn.textContent = window.t ? t('rc.send') : 'Add to COP';
         if (result && result.success) {
           if (window.APP) APP.reportCount = (APP.reportCount || 0) + 1;
           document.getElementById('reconAlertResult').innerHTML = alertResultHtml(result.alert, payload.observation_type, payload.recon_id);
@@ -229,7 +229,7 @@
       })
       .catch(function (err) {
         btn.disabled = false;
-        btn.textContent = window.t ? t('rc.send') : 'Send report';
+        btn.textContent = window.t ? t('rc.send') : 'Add to COP';
         if (handleAuthError(err)) return;
         if (err && err.transient) {
           // Observations are NOT queued offline in this pilot — the entry
