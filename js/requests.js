@@ -14,7 +14,6 @@
  */
 (function () {
   var STORE_PREFIX = 'wri_respond_rr_';
-  var DEVICE_KEY = 'wri_respond_device';
   var STATUS_TTL_MS = 60 * 1000;
   var lastStatusAt = 0, statusCache = {}, refreshing = false;
   // health #90: one idempotency key per request, kept across re-taps while the form is
@@ -38,14 +37,6 @@
   }
   window.myRequestCount = function () { return mine().length; };
   window.myRequestIds = function () { return mine().map(function (r) { return r.id; }); };
-
-  function deviceId() {
-    try {
-      var d = localStorage.getItem(DEVICE_KEY);
-      if (!d) { d = 'gw-' + (window.apiUuid ? apiUuid() : String(Date.now()) + Math.random().toString(36).slice(2)); localStorage.setItem(DEVICE_KEY, d); }
-      return d;
-    } catch (e) { return 'gw-anon'; }
-  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -89,23 +80,20 @@
     var list = mine();
     if (!list.length || refreshing) return Promise.resolve();
     if (!force && Date.now() - lastStatusAt < STATUS_TTL_MS) return Promise.resolve();
-    var pin = window._gwPin || '';
-    if (!pin || !CONFIG.LOGISTICS_API) return Promise.resolve();
+    // R1 (2026-12-01): ask the gateway with this person's session; the gateway adds the incident PIN
+    // server-side (the page no longer sends the shared PIN to Logistics for this).
+    var s = window.Session && Session.get();
+    if (!s || !s.checkin_id) return Promise.resolve();
     var btn = document.getElementById('rrMineRefresh');
     refreshing = true;
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner spinner-sm"></span>'; }
-    return fetch(CONFIG.LOGISTICS_API, {
-      method: 'POST', redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'offline_rr_status', payload: {
-        pin: pin, device: deviceId(), incident_id: incidentId(),
-        request_ids: list.map(function (r) { return r.id; }) } })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.ok && j.data && j.data.requests) {
-        statusCache = Object.assign(statusCache, j.data.requests);
-        lastStatusAt = Date.now();
-      }
-    }).catch(function () {}).then(function () {
+    return apiPost('rr-status', { request_ids: list.map(function (r) { return r.id; }) }, { maxAttempts: 1 })
+      .then(function (data) {
+        if (data && data.requests) {
+          statusCache = Object.assign(statusCache, data.requests);
+          lastStatusAt = Date.now();
+        }
+      }).catch(function () {}).then(function () {
       refreshing = false;
       if (btn) { btn.disabled = false; btn.textContent = 'Refresh'; }
       render();
