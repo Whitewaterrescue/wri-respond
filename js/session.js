@@ -6,12 +6,19 @@
   var PROFILE_KEY = 'wri_user_profile';   // prefill for the sign-in form
   var PIN_KEY = 'wri_respond_pin_ok';
 
+  // The session "day" is WRI's day (America/Denver), not the UTC date, which rolls
+  // over at 5 pm MST / 6 pm MDT and bounced evening check-ins (wri-health#148).
+  function today() {
+    try { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Denver' }); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+
   window.Session = {
     get: function () {
       try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
     },
     set: function (s) {
-      s.session_date = new Date().toISOString().slice(0, 10); // day-scoped, like legacy
+      s.session_date = today(); // day-scoped, like legacy
       localStorage.setItem(KEY, JSON.stringify(s));
     },
     clear: function () { localStorage.removeItem(KEY); },
@@ -22,7 +29,7 @@
     // the placeholder to its outbox record.
     setPending: function (p) {
       p.pending = true;
-      p.session_date = new Date().toISOString().slice(0, 10);
+      p.session_date = today();
       localStorage.setItem(KEY, JSON.stringify(p));
     },
     isPending: function () {
@@ -33,7 +40,7 @@
     // day-scoped validity: a session from a previous day is stale
     isToday: function () {
       var s = this.get();
-      return !!(s && s.session_date === new Date().toISOString().slice(0, 10));
+      return !!(s && s.session_date === today());
     },
 
     profile: {
